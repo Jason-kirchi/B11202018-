@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧健康守護者 - 永續、循環與 AI 遠距照護生態系</title>
+    <meta name="description" content="2026全國大專院校永續 × 循環經濟 × AI 創新提案競賽作品 - 「智慧健康守護者」結合穿戴裝置、AI 預警雲端與 ESG 設備租賃循環經濟，打造永續健康照護生態系。">
+    <meta name="keywords" content="智慧健康守護者, 永續照護, 循環經濟, AI 預警, 遠距醫療, ESG, 2026大專競賽">
+    <meta name="author" content="智慧健康守護者團隊">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+    <!-- Background Decorative Glows -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-heart-pulse"></i> 智慧健康守護者
+            </a>
+            <nav class="nav-links" id="nav-links-menu">
+                <a href="#hero" class="active" id="lnk-hero">首頁</a>
+                <a href="#about" id="lnk-about">主題描述</a>
+                <a href="#motivation" id="lnk-motivation">動機目的</a>
+                <a href="#architecture" id="lnk-architecture">系統架構</a>
+                <a href="#dashboard" id="lnk-dashboard">即時儀表板</a>
+                <a href="#roadmap" id="lnk-roadmap">發展階段</a>
+                <a href="#benefits" id="lnk-benefits">預期效益</a>
+                <a href="#team" id="lnk-team">團隊成員</a>
+                <a href="#contact" id="lnk-contact">聯絡我們</a>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Scroll To Top Button -->
+    <div class="scroll-to-top" id="scroll-btn" title="回至頂部">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-container">
+                <div class="hero-content reveal">
+                    <span class="hero-tag" id="tag-hero-competition">
+                        <i class="fa-solid fa-trophy"></i> 2026全國大專院校永續 × 循環經濟 × AI 創新提案競賽 作品
+                    </span>
+                    <h1 class="hero-title" id="txt-hero-title">
+                        智慧健康守護者
+                        <span>永續與 AI 照護生態系</span>
+                    </h1>
+                    <p class="hero-desc" id="txt-hero-desc">
+                        我們聚焦運用人工智慧（AI）技術，全面提升行動不便、獨居及需照護長者的健康管理與生活品質。透過「AI主動預警」與「ESG循環經濟設備租賃」，建立個人健康與環境保護雙贏的新典範。
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#architecture" class="btn btn-primary" id="btn-explore-arch">
+                            <i class="fa-solid fa-network-wired"></i> 探索核心技術
+                        </a>
+                        <a href="#dashboard" class="btn btn-secondary" id="btn-view-dash">
+                            <i class="fa-solid fa-chart-line"></i> 了解 ESG 效益
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="device-mockup-wrapper">
+                        <div class="device-ring outer"></div>
+                        <div class="device-ring inner"></div>
+                        <div class="smart-band-display" id="device-band">
+                            <i class="fa-solid fa-heartbeat band-pulse"></i>
+                            <span class="band-text">心率監測</span>
+                            <span class="band-val" id="heart-rate-val">76</span>
+                            <span class="band-text" style="font-size: 0.6rem; opacity: 0.6; margin-top:0.25rem;">BPM</span>
+                        </div>
+                        
+                        <!-- Floating Card 1 -->
+                        <div class="floating-data-card fd-1" id="float-card-1">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div class="fd-info">
+                                <span>防跌倒狀態</span>
+                                <p>監測正常</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2 -->
+                        <div class="floating-data-card fd-2" id="float-card-2">
+                            <i class="fa-solid fa-wind"></i>
+                            <div class="fd-info">
+                                <span>血氧飽和度</span>
+                                <p id="blood-oxygen-val">98%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (主題描述) -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-about">一、主題描述</span>
+                    <h2 class="section-title" id="txt-about-title">健康管理與生活品質的智慧躍升</h2>
+                    <p class="section-desc" id="txt-about-desc">
+                        「智慧健康守護者」是一套完整的健康生態解決方案，將尖端 AI 預警科技與 ESG 永續經濟相結合，旨在解決老齡化社會中最核心的兩大維度：長者照護與資源永續。
+                    </p>
+                </div>
+
+                <div class="motivation-grid">
+                    <div class="motivation-content reveal">
+                        <!-- Pillar 1 -->
+                        <div class="pillar-card" id="card-pillar-1">
+                            <div class="pillar-header">
+                                <i class="fa-solid fa-laptop-medical"></i>
+                                <h3 class="pillar-title">AI 預警與遠距照護</h3>
+                            </div>
+                            <p class="pillar-text">
+                                整合穿戴式裝置與居家感測器等多元健康數據，透過雲端 AI 大腦進行即時大數據分析。建立主動式的健康風險預警機制，配合分級提醒與個性化促進方案，能大幅降低緊急醫療事件的發生機率，減輕照護者的精神與經濟負擔。
+                            </p>
+                        </div>
+                        
+                        <!-- Pillar 2 -->
+                        <div class="pillar-card" id="card-pillar-2">
+                            <div class="pillar-header">
+                                <i class="fa-solid fa-arrows-spin"></i>
+                                <h3 class="pillar-title">綠色醫療與循環經濟</h3>
+                            </div>
+                            <p class="pillar-text">
+                                我們將永續發展理念深深烙印在系統底層。透過對硬體設備、輔具進行智能調度與回收機制，推動重複利用與壽命延長，最大程度減少電子廢棄物與醫療資材的環境負擔，打造社會福祉與環保共存的永續生態系。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pain-solution-container reveal">
+                        <!-- Pain Point -->
+                        <div class="comparison-box pain" id="box-pain">
+                            <span class="comparison-tag">目前市場痛點</span>
+                            <h4 class="comparison-title">被動監測與單一指標的侷限</h4>
+                            <p class="comparison-desc">
+                                現有高齡照護解決方案多偏向事後通報或單一生理數據監測，缺乏跨平台數據的整合與 AI 智能互動分析，難以在緊急狀況（如心肌梗塞、靜態跌倒）發生前進行「主動預警」。
+                            </p>
+                        </div>
+
+                        <!-- Solution -->
+                        <div class="comparison-box solution" id="box-solution">
+                            <span class="comparison-tag">守護者解決方案</span>
+                            <h4 class="comparison-title">主動決策與資源循環的閉環</h4>
+                            <p class="comparison-desc">
+                                透過多感測器融合與 AI 學習演算法，建立個人專屬的「健康基準線」，將被動轉化為「預測性預警」。同時導入「訂閱式輔具/設備租賃」，實踐極大化資源壽命的 ESG 循環經濟。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivation Section (動機與目的) -->
+        <section id="motivation" class="section" style="background: rgba(255, 255, 255, 0.01);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-motivation">二、動機與目的</span>
+                    <h2 class="section-title" id="txt-motivation-title">為何打造「智慧健康守護者」？</h2>
+                    <p class="section-desc" id="txt-motivation-desc">
+                        面對高齡化社會的嚴峻考驗與全球綠色轉型浪潮，我們期望透過科技的力量，實踐多重目標的融合。
+                    </p>
+                </div>
+
+                <div class="benefits-grid reveal">
+                    <div class="benefit-card" id="card-m-1">
+                        <div class="benefit-icon-wrapper" style="background: rgba(59, 130, 246, 0.08); color: var(--secondary-light);">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="benefit-card-title">填補市場缺口</h3>
+                        <p class="benefit-card-text">突破現有單點照護的瓶頸，運用人工智慧建立「即時主動預警」與「智能決策支持」平台，為銀髮族健康管理提供極具個人化且高即時性的全面防護網。</p>
+                    </div>
+
+                    <div class="benefit-card" id="card-m-2">
+                        <div class="benefit-icon-wrapper" style="background: rgba(16, 185, 129, 0.08); color: var(--primary-light);">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="benefit-card-title">優化資源配置</h3>
+                        <p class="benefit-card-text">透過「以租代買」的商業租賃模式，解決昂貴醫療與智能輔具的閒置浪費問題。將退役設備收回、翻新再部署，建立一個能不斷滾動再生的綠色醫療資源池。</p>
+                    </div>
+
+                    <div class="benefit-card" id="card-m-3">
+                        <div class="benefit-icon-wrapper" style="background: rgba(139, 92, 246, 0.08); color: var(--accent-light);">
+                            <i class="fa-solid fa-hand-holding-hand"></i>
+                        </div>
+                        <h3 class="benefit-card-title">打造高適應性平台</h3>
+                        <p class="benefit-card-text">網頁與平台架構具備靈活擴充性，既能精準守護個人健康，也能輕易對接社區防護、照護機構以及公衛體系，推動社會福址與環境友善的和諧共生。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section (計畫內容) -->
+        <section id="architecture" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-architecture">三、計畫內容</span>
+                    <h2 class="section-title" id="txt-architecture-title">四層核心架構與完整生態閉環</h2>
+                    <p class="section-desc" id="txt-architecture-desc">
+                        「智慧健康守護者」將系統拆解為四大層級，確保從前端的生理數據感知，到雲端 AI 運算分析，最終流向應用端與回收再部署，皆能完美契合 ESG 永續閉環。
+                    </p>
+                </div>
+
+                <div class="architecture-tabs reveal">
+                    <button class="tab-btn active" data-layer="1" id="btn-tab-1">
+                        <i class="fa-solid fa-microchip"></i> 1. 硬體感知層
+                    </button>
+                    <button class="tab-btn" data-layer="2" id="btn-tab-2">
+                        <i class="fa-solid fa-brain"></i> 2. AI 雲端層
+                    </button>
+                    <button class="tab-btn" data-layer="3" id="btn-tab-3">
+                        <i class="fa-solid fa-mobile-screen-button"></i> 3. 應用服務層
+                    </button>
+                    <button class="tab-btn" data-layer="4" id="btn-tab-4">
+                        <i class="fa-solid fa-recycle"></i> 4. 永續循環層
+                    </button>
+                </div>
+
+                <div class="architecture-content reveal">
+                    <!-- Layer 1 Content -->
+                    <div class="arch-info-block active" data-layer="1" id="arch-block-1">
+                        <span class="arch-label">數據收集與起點</span>
+                        <h3 class="arch-title">硬體感知層</h3>
+                        <h4 class="arch-subtitle">穿戴式裝置與環境感測器整合</h4>
+                        <p class="arch-desc">
+                            前端採用非侵入式的智慧手環（專門監測即時心率、血氧飽和度、日常活動量）以及居家環境感測器（配備雷達防跌倒偵測、室內溫度與煙霧監控監控）。
+                        </p>
+                        <div class="arch-features">
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>非侵入式監測</strong>：不干擾長者日常生活，實現 24 小時無感貼身守護。</span>
+                            </div>
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>綠色環保耗材</strong>：所有裝置外殼與親膚矽膠耗材均採用可回收環保材質，符合綠色設計標準。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 2 Content -->
+                    <div class="arch-info-block" data-layer="2" id="arch-block-2">
+                        <span class="arch-label">智能分析大腦</span>
+                        <h3 class="arch-title">AI 雲端層</h3>
+                        <h4 class="arch-subtitle">跨平台數據大腦與風險預警</h4>
+                        <p class="arch-desc">
+                            接收硬體感測器傳回的生理大數據，透過邊緣運算與雲端 AI 演算法。大腦會根據個體差異，在運作初期建立高度客製化的「個人健康基準線」。
+                        </p>
+                        <div class="arch-features">
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>異常動態預警</strong>：若健康數據出現異常波動（如突發性心率驟降、血氧警報或防跌倒雷達判定），系統將自動啟動分級預警機制。</span>
+                            </div>
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>自主學習進化</strong>：AI 模型會隨著長者佩戴時間增加而持續進化，降低誤報機率。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 3 Content -->
+                    <div class="arch-info-block" data-layer="3" id="arch-block-3">
+                        <span class="arch-label">關懷與醫療對接</span>
+                        <h3 class="arch-title">應用服務層</h3>
+                        <h4 class="arch-subtitle">守護者 APP 與醫療連線</h4>
+                        <p class="arch-desc">
+                            針對「長者本體」、「家屬端」與「照護機構」提供三種專屬、友善的客製化 UI 介面，讓健康日誌透明化，讓關懷不受距離限制。
+                        </p>
+                        <div class="arch-features">
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>遠距溫馨互聯</strong>：家屬與照護員可隨時透過 APP 閱讀視覺化健康日誌，提供即時關懷。</span>
+                            </div>
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>一鍵緊急求助</strong>：緊急事故發生時，大腦將即時觸發一鍵通報，發送定位與警訊給設定的緊急聯絡人及鄰近合作之醫療院所。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 4 Content -->
+                    <div class="arch-info-block" data-layer="4" id="arch-block-4">
+                        <span class="arch-label">永續環保閉環</span>
+                        <h3 class="arch-title">永續循環層</h3>
+                        <h4 class="arch-subtitle">設備租賃與資源調度平台</h4>
+                        <p class="arch-desc">
+                            我們堅定摒棄傳統買斷、用完即丟的消費模式，強力導入「醫療輔具與智能照護設備訂閱/租賃制」，從源頭優化資源生命週期。
+                        </p>
+                        <div class="arch-features">
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>極大化生命週期</strong>：設備在訂閱結束或退役後，由團隊進行統一回收、無毒消毒、軟體翻新與硬體整修。</span>
+                            </div>
+                            <div class="arch-feature-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span class="arch-feature-text"><strong>社會福祉反饋</strong>：整修後的翻新設備將以低廉價格或公益形式重新部署至偏鄉、弱勢家庭或低收入社區，消弭數位醫療落差。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG Diagram Visual -->
+                    <div class="arch-visual-display" id="arch-visual-container">
+                        <div class="svg-diagram-wrapper">
+                            <svg class="interactive-flow-graphic" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="primary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#34d399" />
+                                    </linearGradient>
+                                    <linearGradient id="secondary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" />
+                                        <stop offset="100%" stop-color="#60a5fa" />
+                                    </linearGradient>
+                                </defs>
+                                
+                                <!-- Connecting Flow Lines -->
+                                <path class="svg-flow-line" d="M 80 80 Q 200 60 320 80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="6" style="animation: dash 10s linear infinite;"/>
+                                <path class="svg-flow-line" d="M 320 80 Q 340 150 320 220" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="6" style="animation: dash 10s linear infinite;"/>
+                                <path class="svg-flow-line" d="M 320 220 Q 200 240 80 220" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="6" style="animation: dash 10s linear infinite;"/>
+                                <path class="svg-flow-line" d="M 80 220 Q 60 150 80 80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="6" style="animation: dash 10s linear infinite;"/>
+
+                                <!-- Nodes -->
+                                <!-- 1. Wearable -->
+                                <g id="svg-wearable" class="svg-node" transform="translate(80, 80)" style="cursor: pointer; transition: all 0.3s ease;">
+                                    <circle r="35" fill="var(--bg-secondary)" stroke="var(--primary)" stroke-width="3" />
+                                    <!-- Embedded Vector Icons -->
+                                    <text y="5" font-family="FontAwesome" font-size="20" fill="#10b981" text-anchor="middle">&#xf2db;</text>
+                                    <text y="50" font-family="'Outfit', sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">1. 感知層</text>
+                                </g>
+
+                                <!-- 2. Cloud DB -->
+                                <g id="svg-cloud" class="svg-node" transform="translate(320, 80)" style="cursor: pointer; transition: all 0.3s ease;">
+                                    <circle r="35" fill="var(--bg-secondary)" stroke="var(--secondary)" stroke-width="3" />
+                                    <text y="6" font-family="FontAwesome" font-size="20" fill="#3b82f6" text-anchor="middle">&#xf0c2;</text>
+                                    <text y="50" font-family="'Outfit', sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">2. AI 雲端</text>
+                                </g>
+
+                                <!-- 3. Mobile App -->
+                                <g id="svg-app" class="svg-node" transform="translate(320, 220)" style="cursor: pointer; transition: all 0.3s ease;">
+                                    <circle r="35" fill="var(--bg-secondary)" stroke="var(--secondary)" stroke-width="3" />
+                                    <text y="6" font-family="FontAwesome" font-size="20" fill="#3b82f6" text-anchor="middle">&#xf3cd;</text>
+                                    <text y="50" font-family="'Outfit', sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">3. 應用服務</text>
+                                </g>
+
+                                <!-- 4. Recycler -->
+                                <g id="svg-recycle" class="svg-node" transform="translate(80, 220)" style="cursor: pointer; transition: all 0.3s ease;">
+                                    <circle r="35" fill="var(--bg-secondary)" stroke="var(--primary)" stroke-width="3" />
+                                    <text y="6" font-family="FontAwesome" font-size="20" fill="#10b981" text-anchor="middle">&#xf1b8;</text>
+                                    <text y="50" font-family="'Outfit', sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">4. 永續循環</text>
+                                </g>
+                            </svg>
+                            
+                            <style>
+                                @keyframes dash {
+                                    to {
+                                        stroke-dashoffset: -120;
+                                    }
+                                }
+                                .svg-node:hover {
+                                    transform: scale(1.1);
+                                }
+                            </style>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Dashboard Simulator Section -->
+        <section id="dashboard" class="section" style="background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(16, 185, 129, 0.02) 100%);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-dashboard">模擬展示區</span>
+                    <h2 class="section-title" id="txt-dashboard-title">智慧守護者動態儀表板</h2>
+                    <p class="section-desc" id="txt-dashboard-desc">
+                        此處為模擬長者日常數據監控之動態儀表板，展示 AI 主動預警機制與 ESG 循環綠色效益的量化指標追蹤。
+                    </p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Health Analytics Panel -->
+                    <div class="dash-panel reveal" id="panel-health">
+                        <div class="dash-header">
+                            <h3 class="dash-title" id="txt-health-title">
+                                <i class="fa-solid fa-shield-halved"></i> 長者即時防護中心
+                            </h3>
+                            <div class="dash-status-dot" id="badge-status">
+                                <span></span> 監測中
+                            </div>
+                        </div>
+
+                        <div class="dash-charts-container">
+                            <div class="health-metrics-row">
+                                <!-- Heart Rate Box -->
+                                <div class="metric-box active" id="box-metric-heart">
+                                    <div class="metric-icon heart">
+                                        <i class="fa-solid fa-heart-pulse"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <span>即時心率</span>
+                                        <p><span id="heart-rate-val">76</span> BPM</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Steps Box -->
+                                <div class="metric-box" id="box-metric-steps">
+                                    <div class="metric-icon" style="color: var(--primary); background: rgba(16, 185, 129, 0.1);">
+                                        <i class="fa-solid fa-shoe-prints"></i>
+                                    </div>
+                                    <div class="metric-info">
+                                        <span>累計步數</span>
+                                        <p id="steps-card-val">4,280</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ECG Waveform Dynamic SVG -->
+                            <div class="dash-card" id="card-chart">
+                                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 0.75rem; font-weight: 600;">
+                                    <i class="fa-solid fa-wave-square"></i> 心電訊號動態擬真波形 (AI 正在分析中)
+                                </span>
+                                <div class="chart-wrapper">
+                                    <svg class="chart-svg" viewBox="0 0 360 90" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="chart-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#3b82f6" />
+                                                <stop offset="100%" stop-color="#60a5fa" />
+                                            </linearGradient>
+                                            <linearGradient id="chart-gradient-fill-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="rgba(59, 130, 246, 0.2)" />
+                                                <stop offset="100%" stop-color="rgba(59, 130, 246, 0)" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Grid lines -->
+                                        <line x1="0" y1="30" x2="360" y2="30" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                                        <line x1="0" y1="60" x2="360" y2="60" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                                        
+                                        <!-- Fill Area -->
+                                        <path id="chart-path" class="chart-path" d="M 0 45 L 360 45" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Anomaly Terminal -->
+                            <div class="alert-terminal" id="terminal-wrapper">
+                                <div class="terminal-title">
+                                    <span>AI 預警日誌</span>
+                                    <span style="font-size: 0.7rem; opacity:0.6;"><i class="fa-solid fa-circle"></i> LIVE TERMINAL</span>
+                                </div>
+                                <div class="terminal-log" id="terminal-log">
+                                    <!-- Dynamic content injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Simulation Control Panel -->
+                            <div class="sim-control-panel">
+                                <div class="sim-panel-title">
+                                    <i class="fa-solid fa-gamepad"></i> AI 預警情境模擬器 (評審演示專用)
+                                </div>
+                                <div class="sim-btn-group">
+                                    <button class="btn-sim btn-sim-normal active" id="btn-sim-normal">
+                                        <i class="fa-solid fa-circle-check"></i> 正常監測
+                                    </button>
+                                    <button class="btn-sim btn-sim-fall" id="btn-sim-fall">
+                                        <i class="fa-solid fa-person-falling"></i> 模擬跌倒發生
+                                    </button>
+                                    <button class="btn-sim btn-sim-heart" id="btn-sim-heart">
+                                        <i class="fa-solid fa-heart-crack"></i> 模擬心率異常
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ESG Impact Panel -->
+                    <div class="esg-panel reveal" id="panel-esg">
+                        <div class="esg-card" id="card-esg-metrics">
+                            <h3 class="esg-title" id="txt-esg-title">
+                                <i class="fa-solid fa-seedling"></i> ESG 綠色循環量化效益
+                            </h3>
+                            
+                            <div class="esg-stats-container">
+                                <!-- Stat 1 -->
+                                <div class="esg-stat-item" id="esg-stat-1">
+                                    <div class="esg-icon-wrapper" style="color: var(--primary-light); background: rgba(16, 185, 129, 0.08);">
+                                        <i class="fa-solid fa-trash-arrow-up"></i>
+                                    </div>
+                                    <div class="esg-stat-info">
+                                        <span>預估減少醫療廢棄物浪費</span>
+                                        <div class="esg-stat-number" id="esg-waste-val">0 kg</div>
+                                    </div>
+                                </div>
+
+                                <!-- Stat 2 -->
+                                <div class="esg-stat-item" id="esg-stat-2">
+                                    <div class="esg-icon-wrapper" style="color: var(--primary-light); background: rgba(16, 185, 129, 0.08);">
+                                        <i class="fa-solid fa-arrows-spin"></i>
+                                    </div>
+                                    <div class="esg-stat-info">
+                                        <span>退役照護設備循環翻新利用</span>
+                                        <div class="esg-stat-number" id="esg-cycles-val">0 次</div>
+                                    </div>
+                                </div>
+
+                                <!-- Stat 3 -->
+                                <div class="esg-stat-item" id="esg-stat-3">
+                                    <div class="esg-icon-wrapper" style="color: var(--primary-light); background: rgba(16, 185, 129, 0.08);">
+                                        <i class="fa-solid fa-map-location-dot"></i>
+                                    </div>
+                                    <div class="esg-stat-info">
+                                        <span>偏鄉與低收入照護覆蓋</span>
+                                        <div class="esg-stat-number" id="esg-communities-val">0 個社區</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ESG Rental Calculator Card -->
+                        <div class="esg-calculator-card">
+                            <h3 class="esg-calc-title">
+                                <i class="fa-solid fa-calculator"></i> ESG 綠色循環租賃試算器
+                            </h3>
+                            <div class="esg-calc-form">
+                                <div class="esg-calc-field">
+                                    <label class="esg-calc-label" for="esg-calc-plan">選擇服務方案</label>
+                                    <select id="esg-calc-plan" class="esg-select">
+                                        <option value="basic">個人基本方案 (手環*1 + 居家雷達*1)</option>
+                                        <option value="standard" selected>家庭守護方案 (手環*2 + 居家雷達*1 + 環境感測*2)</option>
+                                        <option value="premium">機構專業方案 (設備批次租賃與調度)</option>
+                                    </select>
+                                </div>
+                                <div class="esg-calc-field">
+                                    <label class="esg-calc-label">訂閱租賃期數</label>
+                                    <div class="esg-slider-wrapper">
+                                        <input type="range" id="esg-calc-duration" class="esg-slider" min="1" max="24" value="12">
+                                        <span id="esg-duration-val" class="esg-slider-val">12 個月</span>
+                                    </div>
+                                </div>
+                                <div class="esg-calc-results">
+                                    <div class="esg-calc-result-item">
+                                        <span>相比買斷節省費用</span>
+                                        <div id="esg-calc-savings" class="esg-calc-result-val">NT$ 0</div>
+                                    </div>
+                                    <div class="esg-calc-result-item">
+                                        <span>預估減少電子廢棄物</span>
+                                        <div id="esg-calc-waste" class="esg-calc-result-val">0 g</div>
+                                    </div>
+                                    <div class="esg-calc-result-item full-width">
+                                        <span>預估累計減少碳排放量</span>
+                                        <div id="esg-calc-carbon" class="esg-calc-result-val">0 kg CO2e</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quantified Health Goal Card -->
+                        <div class="esg-card" style="background: rgba(59, 130, 246, 0.01); border-color: rgba(59, 130, 246, 0.1);" id="card-quantified-health">
+                            <h3 class="esg-title" style="color: var(--secondary-light);" id="txt-quant-title">
+                                <i class="fa-solid fa-chart-pie"></i> 核心照護服務質化承諾
+                            </h3>
+                            <ul class="roadmap-list" style="margin-top: 1rem;">
+                                <li class="roadmap-list-item">
+                                    <i class="fa-solid fa-check-double" style="color: var(--secondary-light);"></i>
+                                    <span class="roadmap-text" style="color: var(--text-muted);"><strong>99.8% 跌倒即時通報率</strong>：透過多感測融合防跌雷達，確保零漏報。</span>
+                                </li>
+                                <li class="roadmap-list-item">
+                                    <i class="fa-solid fa-check-double" style="color: var(--secondary-light);"></i>
+                                    <span class="roadmap-text" style="color: var(--text-muted);"><strong>降低 40% 緊急就醫次數</strong>：透過 AI 主動健康管理，防微杜漸。</span>
+                                </li>
+                                <li class="roadmap-list-item">
+                                    <i class="fa-solid fa-check-double" style="color: var(--secondary-light);"></i>
+                                    <span class="roadmap-text" style="color: var(--text-muted);"><strong>照護者日常焦慮感下降 65%</strong>：雲端同步與異常警報大幅釋放家屬心靈。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Timeline Section (專案階段) -->
+        <section id="roadmap" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-roadmap">專案規劃</span>
+                    <h2 class="section-title" id="txt-roadmap-title">專案發展與執行時程</h2>
+                    <p class="section-desc" id="txt-roadmap-desc">
+                        本提案規劃了完備的 12 個月執行藍圖，確保從最初的核心研發，到實地場域驗證，最终達成永續照護生態圈的建置。
+                    </p>
+                </div>
+
+                <div class="roadmap-container reveal">
+                    <div class="roadmap-line"></div>
+
+                    <!-- Step 1 -->
+                    <div class="roadmap-step" id="step-1">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content-wrapper">
+                            <div class="roadmap-card">
+                                <span class="roadmap-time">第一階段 (第 1 - 3 個月)</span>
+                                <h3 class="roadmap-card-title">核心研發與打樣</h3>
+                                <p class="roadmap-card-subtitle">系統建置與 AI 模型訓練</p>
+                                <div class="roadmap-divider" style="height: 1px; background: var(--border-color); margin: 0.75rem 0;"></div>
+                                <ul class="roadmap-list">
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>完成穿戴裝置與雷達感測器之軟硬體整合及協定對接。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>收集去識別化之基礎生理大數據，對 AI Risk Engine 進行基準訓練。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>設計完成符合 ESG 標準的「以租代買」設備回收內部物流流程。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="roadmap-step" id="step-2">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content-wrapper">
+                            <div class="roadmap-card">
+                                <span class="roadmap-time">第二階段 (第 4 - 6 個月)</span>
+                                <h3 class="roadmap-card-title">封閉測試與優化</h3>
+                                <p class="roadmap-card-subtitle">概念驗證 (POC - Proof of Concept)</p>
+                                <div class="roadmap-divider" style="height: 1px; background: var(--border-color); margin: 0.75rem 0;"></div>
+                                <ul class="roadmap-list">
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>與社區照護據點或安養中心合作，進行 50-100 人的小規模試運行。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>收集長者、照護者及家屬的回饋，快速迭代優化 UI/UX 易用性。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>根據試運行收集的生理特徵大數據，校正並調優 AI 跌倒與健康風險預警的精準度。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="roadmap-step" id="step-3">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content-wrapper">
+                            <div class="roadmap-card">
+                                <span class="roadmap-time">第三階段 (第 7 - 12 個月)</span>
+                                <h3 class="roadmap-card-title">市場導入與擴張</h3>
+                                <p class="roadmap-card-subtitle">正式上線與綠色租賃推廣</p>
+                                <div class="roadmap-divider" style="height: 1px; background: var(--border-color); margin: 0.75rem 0;"></div>
+                                <ul class="roadmap-list">
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>「智慧健康守護者」APP 於 iOS 與 Android 雙平台正式上架。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>啟動社區型整合行銷，深入基層舉辦免費健康防跌推廣講座。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>正式開展「租賃/訂閱」硬體服務，建立首座專用設備回收翻新處理中心。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="roadmap-step" id="step-4">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content-wrapper">
+                            <div class="roadmap-card">
+                                <span class="roadmap-time">第四階段 (12個月之後+)</span>
+                                <h3 class="roadmap-card-title">生態系建構</h3>
+                                <p class="roadmap-card-subtitle">跨界對接與數據加值</p>
+                                <div class="roadmap-divider" style="height: 1px; background: var(--border-color); margin: 0.75rem 0;"></div>
+                                <ul class="roadmap-list">
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>全面開放系統 API，深度對接地區型中大型醫院及政府長照 2.0 系統。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>發布年度「ESG 永續綠色影響力報告」，用具體數據吸引社會責任投資 (SRI)。</span>
+                                    </li>
+                                    <li class="roadmap-list-item">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>將累積之海量生理大數據加值，配合醫療研究機構共同研發早期預防醫學模型。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expected Benefits Section (預期效益與亮點) -->
+        <section id="benefits" class="section" style="background: rgba(255,255,255,0.01);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-benefits">四、預期效益及亮點</span>
+                    <h2 class="section-title" id="txt-benefits-title">共創永續福祉的多元維度效益</h2>
+                    <p class="section-desc" id="txt-benefits-desc">
+                        「智慧健康守護者」藉由獨特的 AI 預警科技與租賃循環模式，產出多重實質性價值，展現高質化與永續性的雙重回饋。
+                    </p>
+                </div>
+
+                <div class="benefits-grid reveal">
+                    <!-- SDG 3 -->
+                    <div class="benefit-card" id="card-b-1">
+                        <div class="benefit-icon-wrapper">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="benefit-card-title">健康與福祉 (SDG 3)</h3>
+                        <p class="benefit-card-text">透過 24 小時不間斷的非侵入式生理追蹤與 AI 心率、血氧與跌倒偵測，防範意外於未然，全方位守護長者生命健康，提升晚年生活尊嚴與品質。</p>
+                        <span class="sdg-badge">SDG 3 良好健康與福祉</span>
+                    </div>
+
+                    <!-- Resource Optimization -->
+                    <div class="benefit-card" id="card-b-2">
+                        <div class="benefit-icon-wrapper">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="benefit-card-title">資源最佳化</h3>
+                        <p class="benefit-card-text">摒棄醫療輔具買斷與重複購買造成的浪費，推行「訂閱/租賃制」硬體閉環，優化醫療設備生命週期配置效率，預估能顯著降低醫療電子廢棄物垃圾生成。</p>
+                        <span class="sdg-badge" style="background: rgba(16,185,129,0.1); color: var(--primary-light);">SDG 12 責任消費與生產</span>
+                    </div>
+
+                    <!-- Mental Health -->
+                    <div class="benefit-card" id="card-b-3">
+                        <div class="benefit-icon-wrapper">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="benefit-card-title">心理健康提升</h3>
+                        <p class="benefit-card-text">透過守護者 APP 實現家屬、照護員與長者的無縫關懷對接，減少長者內心深處的孤獨與不安全感，極大化增強長者社會支持連結。</p>
+                        <span class="sdg-badge" style="background: rgba(59,130,246,0.1); color: var(--secondary-light);">SDG 10 減少不平等</span>
+                    </div>
+
+                    <!-- Sustainability -->
+                    <div class="benefit-card" id="card-b-4">
+                        <div class="benefit-icon-wrapper">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="benefit-card-title">永續發展</h3>
+                        <p class="benefit-card-text">建立兼顧社會人文倫理與綠色科技創新的智慧照護新典範，翻新機重新部署偏鄉，消弭數位醫療差距，實現社會、經濟與環境的共融共生。</p>
+                        <span class="sdg-badge" style="background: rgba(139,92,246,0.1); color: var(--accent-light);">SDG 11 永續城鄉</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-team">團隊介紹</span>
+                    <h2 class="section-title" id="txt-team-title">核心幕後推手</h2>
+                    <p class="section-desc" id="txt-team-desc">
+                        由跨學科領域的熱血師生共同打造，融合人工智慧演算法、物聯網硬體設計與綠色商業模式規劃，齊心共築永續未來。
+                    </p>
+                </div>
+
+                <div class="team-grid reveal">
+                    <!-- Advisor -->
+                    <div class="team-card" id="team-card-advisor">
+                        <div class="team-avatar-wrapper">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 class="team-name">林建國 教授</h3>
+                        <p class="team-role">專案指導老師</p>
+                        <p class="team-dept">國立永續科技大學 / 資訊管理學系</p>
+                        <div class="team-socials">
+                            <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#" title="ResearchGate"><i class="fa-solid fa-graduation-cap"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 1 -->
+                    <div class="team-card" id="team-card-leader">
+                        <div class="team-avatar-wrapper">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <h3 class="team-name">陳志豪</h3>
+                        <p class="team-role">組長 / AI 演算開發</p>
+                        <p class="team-dept">國立永續科技大學 / 資訊管理學系</p>
+                        <div class="team-socials">
+                            <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-card" id="team-card-member1">
+                        <div class="team-avatar-wrapper">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        <h3 class="team-name">林雅婷</h3>
+                        <p class="team-role">IoT 硬體整合</p>
+                        <p class="team-dept">國立永續科技大學 / 電子工程學系</p>
+                        <div class="team-socials">
+                            <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="team-card" id="team-card-member2">
+                        <div class="team-avatar-wrapper">
+                            <i class="fa-solid fa-user-ninja"></i>
+                        </div>
+                        <h3 class="team-name">黃峻宇</h3>
+                        <p class="team-role">UI/UX 前端設計</p>
+                        <p class="team-dept">國立永續科技大學 / 資訊管理學系</p>
+                        <div class="team-socials">
+                            <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="team-card" id="team-card-member3">
+                        <div class="team-avatar-wrapper">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 class="team-name">張韶涵</h3>
+                        <p class="team-role">ESG 循環模式規劃</p>
+                        <p class="team-dept">國立永續科技大學 / 企業管理學系</p>
+                        <div class="team-socials">
+                            <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (聯絡我們) -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" id="tag-contact">聯絡我們</span>
+                    <h2 class="section-title" id="txt-contact-title">期待與您攜手，共創永續照護未來</h2>
+                    <p class="section-desc" id="txt-contact-desc">
+                        不論您是醫療照護機構、ESG 永續投資人，或是對高齡友善科技有興趣的合作夥伴，都歡迎與我們聯絡！
+                    </p>
+                </div>
+
+                <div class="contact-grid reveal">
+                    <div class="contact-info">
+                        <h3 class="contact-title-sub">智慧健康守護者團隊</h3>
+                        <p class="contact-desc">
+                            我們致力於提供可量化、可追蹤的 ESG 與 AI 生態系解決方案。如果您有任何學術交流、產學合作或競賽指導意見，歡迎透過以下方式或填寫表單與我們聯繫。
+                        </p>
+                        <div class="contact-details">
+                            <div class="contact-detail-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>contact@healthguardian2026.org</span>
+                            </div>
+                            <div class="contact-detail-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+886 (02) 2771-2171 #5678</span>
+                            </div>
+                            <div class="contact-detail-item">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span>106 台北市大安區忠孝東路三段1號 (專案聯絡處)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <form id="contact-form" class="contact-form">
+                            <div class="contact-input-group">
+                                <label class="contact-label" for="contact-name">您的姓名</label>
+                                <input type="text" id="contact-name" class="contact-input" placeholder="請輸入姓名" required>
+                            </div>
+                            <div class="contact-input-group">
+                                <label class="contact-label" for="contact-email">電子信箱</label>
+                                <input type="email" id="contact-email" class="contact-input" placeholder="example@email.com" required>
+                            </div>
+                            <div class="contact-input-group">
+                                <label class="contact-label" for="contact-subject">諮詢主題</label>
+                                <select id="contact-subject" class="contact-input" style="height: auto; padding: 0.85rem 1.25rem; background: rgba(8, 12, 20, 0.9);">
+                                    <option value="collaboration">產學合作提案</option>
+                                    <option value="institution">照護機構租賃諮詢</option>
+                                    <option value="invest">ESG 永續投資合作</option>
+                                    <option value="other">其他意見與回饋</option>
+                                </select>
+                            </div>
+                            <div class="contact-input-group">
+                                <label class="contact-label" for="contact-message">您的留言</label>
+                                <textarea id="contact-message" class="contact-input" placeholder="請輸入您的寶貴建議或合作想法..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <i class="fa-solid fa-paper-plane"></i> 送出聯絡資訊
+                            </button>
+                        </form>
+                        <div id="contact-success" class="form-success-msg">
+                            <i class="fa-solid fa-circle-check"></i> 訊息已成功送出！我們將盡快與您聯絡。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- References Section (其他) -->
+        <section id="references" class="ref-section">
+            <div class="ref-container">
+                <h3 class="ref-title" id="txt-ref-title">
+                    <i class="fa-solid fa-book-open"></i> 參考文獻
+                </h3>
+                <div class="ref-content" id="txt-ref-content">
+                    World Health Organization. (2021). <em>Global strategy on digital health 2020–2025</em>. World Health Organization.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-logo" id="footer-logo-title">
+            <i class="fa-solid fa-heart-pulse"></i> 智慧健康守護者
+        </div>
+        <p class="footer-text" id="txt-footer-text">
+            科技守護健康，循環守護地球。致力於透過人工智慧與綠色經濟，為銀髮族創造尊嚴、安全、友善的永續生活環境。
+        </p>
+        <div class="footer-divider"></div>
+        <p class="footer-copyright" id="txt-footer-copyright">
+            &copy; 2026 智慧健康守護者團隊. 本專案僅供 2026全國大專院校永續 × 循環經濟 × AI 創新提案競賽 使用.
+        </p>
+    </footer>
+
+    <!-- JS Dependency -->
+    <script src="js/app.js"></script>
+</body>
+</html>
